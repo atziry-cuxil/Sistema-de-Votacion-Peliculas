@@ -28,8 +28,11 @@ body {
     margin: 0.5rem;
 }
 .card {
+    margin-top:3rem ;
     width: 15rem;
     height: 10rem;
+    background-color: antiquewhite;
+    border-radius: 0.5rem;
 }
 .Pelicula {
     width: 10rem;
@@ -60,4 +63,5 @@ button:focus {
     gap: 1rem;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
 }
