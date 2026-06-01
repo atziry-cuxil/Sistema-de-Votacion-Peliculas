@@ -85,5 +85,4 @@ let votaciones = () => {
 // let lider = (contadores) => {
 //     contadores.sort((a, b) =>  a - b)
 //     let lider = contadores[0]
-//     return console.log(lider)
 // }
