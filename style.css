@@ -1,0 +1,9 @@
+.votos {
+    font-size: 1rem;
+    background-color: blue;
+    color: white;
+}
+.botones-eliminar {
+    background-color: red;
+    color: black;
+}
