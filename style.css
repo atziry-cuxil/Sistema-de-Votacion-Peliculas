@@ -1,9 +1,57 @@
+body {
+    text-align: center;
+    box-sizing: border-box;
+}
 .votos {
-    font-size: 1rem;
+    width: 5rem;
+    height: 3rem;
+    border-radius: 0.5rem;
     background-color: blue;
     color: white;
 }
-.botones-eliminar {
+.botones-eliminar{
+    width: 5rem;
+    height: 3rem;
+    border-radius: 0.5rem;
     background-color: red;
     color: black;
+}
+#agregarPelicula {
+    background-color:black ;
+    color: white;
+    border-radius: 0.5rem;
+    width: 10rem;
+    height: 3rem;
+}
+.card {
+    width: 15rem;
+    height: 10rem;
+    margin: 1rem;
+}
+.Pelicula {
+    width: 10rem;
+    height: auto;
+}
+.resultado{
+    width: 10rem;
+    height: auto;
+}
+input {
+    border-radius: 0.5rem;
+    width: 15rem;
+    height: 3rem;
+
+}
+p {
+    width: 10rem;
+    height: 5rem;
+}
+button:focus {
+    background-color: white;
+}
+.padre {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
 }

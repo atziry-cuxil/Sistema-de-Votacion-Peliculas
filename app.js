@@ -1,46 +1,47 @@
-const { createElement } = require("react");
-
 let contenedorPadre = document.querySelector('.padre')
 let agregarPelicula = document.querySelector('#agregarPelicula')
 let nombrePelicula = document.querySelector('#NombrePelicula')
 let controlVotaciones = document.querySelectorAll('.votos')
-let botonesEliminar = ducument.querySelectorAll('.botones-eliminar')
+let botonesEliminar = document.querySelectorAll('.botones-eliminar')
 let contador = 0;
 
 
-agregarPelicula.addEventListener('click' , (event) => {
-    contador++
+agregarPelicula.addEventListener('click', (event) => {
 
-    let div = createElement('div')
-    div.createAtribut('id', contador)
+    if (nombrePelicula.value.length != 0) {
+        contador++
+        let div = document.createElement('div')
+        div.classList.add('card')
 
-    let p = createElement('p')
-    p.textContent = nombrePelicula
-    p.createAtribut('id', contador + 'p')
+        let p = document.createElement('p')
+        p.innerText = nombrePelicula.value
+        p.classList.add('Pelicula')
 
-    let votosTotales = createElement('p')
-    p.createAtribut('id', contador + 'parrafo')
-    let contadorVotos = 0;
+        let votosTotales = document.createElement('p')
+        votosTotales.classList.add('resultado')
 
-    let voto = createElement('button')
-    voto.createAtribut('class', 'votos')
-    //voto.classList('votos')
-    voto.createAtribut('id', contador + 'voto')
+        let voto = document.createElement('button')
+        voto.classList.add('votos')
+        voto.textContent = 'Votar'
 
-    let eliminar = createElement('button')
-    eliminar.createAtribut('class', 'botones-eliminar' )
-    eliminar.createAtribut('id', contador + 'eliminar')
+        let eliminar = document.createElement('button')
+        eliminar.classList.add('botones-eliminar')
+        eliminar.textContent = 'Eliminar'
 
-    div.append(p)
-    div.append(votosTotales)
-    div.append(voto)
-    div.append(eliminar)
+        div.appendChild(p)
+        div.appendChild(votosTotales)
+        div.appendChild(voto)
+        div.appendChild(eliminar)
 
-    contenedorPadre.appendChild(div)
+        contenedorPadre.append(div)
+        nombrePelicula.value = ''
+    }
+
 })
-for (let i = 0; i < controlVotaciones.length; i++){
+
+for (let i = 0; i < controlVotaciones.length; i++) {
     controlVotaciones[i].addEventListener('click', (event) => {
-        
+
     })
     botonesEliminar[i].addEventListener('click', (event) => {
 
