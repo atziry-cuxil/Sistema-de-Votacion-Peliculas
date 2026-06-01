@@ -55,33 +55,35 @@ let validacionEliminar = (contador, temporalDiv) => {
         }
     }
 }
-let buscarLider = [];
-let votaciones = () => {
 
-    let mayor = 0
+let buscarLider = [];
+let contadores = [];
+let votaciones = () => {
     let parrafo = document.querySelectorAll('.resultado')
     let votaciones = document.querySelectorAll('.votos')
     let votar = 0
     for (let i = 0; i < votaciones.length; i++) {
         votaciones[i].addEventListener('click', (event) => {
-
             votar++
             parrafo[i].innerText = 'Votaciones: ' + votar
             // if (!buscarLider.includes(i)) {
             //     votar++
-            //     buscarLider.push({ indece: i, contador: votar })                
-            //     parrafo[i].innerText = 'Votaciones: ' + votar
+            //     buscarLider.push(i)
+            //     contadores.push(votar)
+            //     parrafo[i].innerText = 'Votaciones: ' + contadores[i]
             // } else {
             //     votar++
-            //     indice[i.contador] = votar
-            //     parrafo[i].innerText = 'Votaciones: ' + indice[i.contador]
+            //     contadores[i] = contadores[i] + votar
+            //     parrafo[i].innerText = 'Votaciones: ' + contadores[i]
             // }
-            // console.log(buscarLider + 'buscando el mayor')
         })
-
         votar = 0;
     }
+    votar = 0;
 }
 
-
-
+// let lider = (contadores) => {
+//     contadores.sort((a, b) =>  a - b)
+//     let lider = contadores[0]
+//     return console.log(lider)
+// }
