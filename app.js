@@ -3,14 +3,15 @@ let agregarPelicula = document.querySelector('#agregarPelicula')
 let nombrePelicula = document.querySelector('#NombrePelicula')
 let lider = document.querySelector('#peliculaLider')
 let contador = -1;
-let temporalDiv = [];
+let peliculas = [];
+let votos = [];
 
 agregarPelicula.addEventListener('click', (event) => {
 
     if (nombrePelicula.value.length != 0) {
         contador++
         let div = document.createElement('div')
-        div.classList.add(contador)
+        div.setAttribute('id', contador)
         div.classList.add('card')
 
         let p = document.createElement('p')
@@ -20,69 +21,35 @@ agregarPelicula.addEventListener('click', (event) => {
         let votosTotales = document.createElement('p')
         votosTotales.innerText = 'Votos: ' + 0
         votosTotales.classList.add('resultado')
+        peliculas.push({ id: div.id, votos: 0, pelicula: p.textContent })
 
         let voto = document.createElement('button')
-        votosTotales.classList.add(contador)
+        voto.setAttribute('id', contador)
         voto.classList.add('votos')
         voto.textContent = 'Votar'
 
         let eliminar = document.createElement('button')
         eliminar.classList.add('botones-eliminar')
-        eliminar.classList.add(contador)
+        eliminar.setAttribute('id', contador)
         eliminar.textContent = 'Eliminar'
 
         div.appendChild(p)
         div.appendChild(votosTotales)
         div.appendChild(voto)
         div.appendChild(eliminar)
-
-        temporalDiv.push(div)
         contenedorPadre.appendChild(div)
         nombrePelicula.value = ''
-        validacionEliminar(contador, temporalDiv)
-        votaciones()
+        eliminar.addEventListener('click', (event) => {
+            div.remove()
+        })
+        voto.addEventListener('click', (event) => {
+            let id = event.target.id
+            peliculas[id].votos = peliculas[id].votos + 1
+            votosTotales.textContent = "Votos: " + peliculas[id].votos
+            votos = [...peliculas]
+            votos.sort((a,b) => b.votos - a.votos)
+            lider.textContent = votos[0].pelicula
+        })
     }
 })
 
-let validacionEliminar = (contador, temporalDiv) => {
-    let eliminacion = document.querySelectorAll('.botones-eliminar')
-    for (let i = 0; i <= contador; i++) {
-        if (eliminacion[i] != undefined) {
-            eliminacion[i].addEventListener('click', (event) => {
-                let temporal = event.target.classList
-                temporalDiv[i].remove()
-            })
-        }
-    }
-}
-
-let buscarLider = [];
-let contadores = [];
-let votaciones = () => {
-    let parrafo = document.querySelectorAll('.resultado')
-    let votaciones = document.querySelectorAll('.votos')
-    let votar = 0
-    for (let i = 0; i < votaciones.length; i++) {
-        votaciones[i].addEventListener('click', (event) => {
-            votar++
-            parrafo[i].innerText = 'Votaciones: ' + votar
-            // if (!buscarLider.includes(i)) {
-            //     votar++
-            //     buscarLider.push(i)
-            //     contadores.push(votar)
-            //     parrafo[i].innerText = 'Votaciones: ' + contadores[i]
-            // } else {
-            //     votar++
-            //     contadores[i] = contadores[i] + votar
-            //     parrafo[i].innerText = 'Votaciones: ' + contadores[i]
-            // }
-        })
-        votar = 0;
-    }
-    votar = 0;
-}
-
-// let lider = (contadores) => {
-//     contadores.sort((a, b) =>  a - b)
-//     let lider = contadores[0]
-// }
