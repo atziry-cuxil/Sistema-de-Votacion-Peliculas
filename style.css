@@ -67,3 +67,8 @@ button:focus {
     align-items: center;
     flex-wrap: wrap;
 }
+#NoHayPeliculas {
+    width: auto;
+    height: auto;
+    padding: 2rem;
+}
