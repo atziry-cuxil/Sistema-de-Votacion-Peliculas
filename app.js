@@ -7,7 +7,9 @@ let contador = -1;
 let peliculas = [];
 
 agregarPelicula.addEventListener('click', (event) => {
-    if (nombrePelicula.value.length != 0) {
+    nombrePelicula.matches()
+    console.log(nombrePelicula)
+    if (nombrePelicula.value.length != 0 && nombrePelicula.value != " ") {
         contador++
         let div = document.createElement('div')
         div.setAttribute('id', contador)
@@ -29,8 +31,7 @@ agregarPelicula.addEventListener('click', (event) => {
         voto.addEventListener('click', (event) => {
             let id = div.id
             let temporal2 = peliculas.find(objeto => objeto.id == id)
-            let indice2 = peliculas.findIndex(objeto => objeto.id == temporal2.id && objeto.votos == temporal2.votos &&
-                objeto.pelicula == temporal2.pelicula)
+            let indice2 = peliculas.findIndex(objeto => objeto.id == temporal2.id)
             peliculas[indice2].votos = peliculas[indice2].votos + 1
             votosTotales.textContent = "Votos: " + peliculas[indice2].votos
             validarLider()
@@ -43,8 +44,7 @@ agregarPelicula.addEventListener('click', (event) => {
         eliminar.addEventListener('click', (event) => {
             let Id = div.id
             let temporal = peliculas.find(objeto => objeto.id == Id)
-            let indice = peliculas.findIndex(objeto => objeto.id == temporal.id && objeto.votos == temporal.votos &&
-                objeto.pelicula == temporal.pelicula)
+            let indice = peliculas.findIndex(objeto => objeto.id == temporal.id)
             div.remove()
             peliculas.splice(indice, 1)
             validarLider()
